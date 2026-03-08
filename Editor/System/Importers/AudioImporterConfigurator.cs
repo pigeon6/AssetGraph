@@ -107,6 +107,8 @@ namespace UnityEngine.AssetGraph
                 return false;
             if (target.sampleRateSetting != reference.sampleRateSetting)
                 return false;
+            if (target.preloadAudioData != reference.preloadAudioData)
+                return false;
 
             return true;
         }

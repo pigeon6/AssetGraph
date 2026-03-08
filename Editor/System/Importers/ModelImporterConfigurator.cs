@@ -106,13 +106,8 @@ namespace UnityEngine.AssetGraph
         /// <param name="reference">Reference importer to test equality.</param>
         private bool IsEqual(ModelImporter target, ModelImporter reference)
         {
-#if UNITY_2019_3_OR_NEWER
             if (target.materialImportMode != reference.materialImportMode)
                 return false;
-#else
-            if (target.importMaterials != reference.importMaterials)
-                return false;
-#endif
             if (target.importAnimation != reference.importAnimation)
                 return false;
             if (target.meshCompression != reference.meshCompression)
@@ -140,10 +135,8 @@ namespace UnityEngine.AssetGraph
                 return false;
             if (target.animationWrapMode != reference.animationWrapMode)
                 return false;
-#if UNITY_2019_3_OR_NEWER
             if (target.avatarSetup != reference.avatarSetup)
                 return false;
-#endif
 
             if (target.bakeIK != reference.bakeIK)
                 return false;
@@ -325,7 +318,6 @@ namespace UnityEngine.AssetGraph
             if (target.materialSearch != reference.materialSearch)
                 return false;
 
-#if UNITY_2019_2_OR_NEWER
             if (target.maxBonesPerVertex != reference.maxBonesPerVertex)
                 return false;
             if (target.meshOptimizationFlags != reference.meshOptimizationFlags)
@@ -336,20 +328,14 @@ namespace UnityEngine.AssetGraph
                 return false;
             if (target.sortHierarchyByName != reference.sortHierarchyByName)
                 return false;
-#endif
 
             if (Math.Abs(target.normalSmoothingAngle - reference.normalSmoothingAngle) > kTOLERANCE)
                 return false;
 
-#if UNITY_2019_1_OR_NEWER
             if (target.optimizeMeshPolygons != reference.optimizeMeshPolygons)
                 return false;
             if (target.optimizeMeshVertices != reference.optimizeMeshVertices)
                 return false;
-#else
-            if (target.optimizeMesh != reference.optimizeMesh)
-                return false;
-#endif
 
             if (target.indexFormat != reference.indexFormat)
                 return false;
@@ -427,9 +413,7 @@ namespace UnityEngine.AssetGraph
 
             target.animationType = reference.animationType;
             target.animationWrapMode = reference.animationWrapMode;
-#if UNITY_2019_3_OR_NEWER
             target.avatarSetup = reference.avatarSetup;
-#endif
 
             target.bakeIK = reference.bakeIK;
             if (reference.importAnimation && m_overwriteAnimationClipSettings)
@@ -458,11 +442,7 @@ namespace UnityEngine.AssetGraph
             target.importConstraints = reference.importConstraints;
 
             target.importLights = reference.importLights;
-#if UNITY_2019_3_OR_NEWER
             target.materialImportMode = reference.materialImportMode;
-#else
-            target.importMaterials = reference.importMaterials;
-#endif
             target.importNormals = reference.importNormals;
             target.importTangents = reference.importTangents;
             target.importVisibility = reference.importVisibility;
@@ -474,29 +454,20 @@ namespace UnityEngine.AssetGraph
             target.materialName = reference.materialName;
             target.materialSearch = reference.materialSearch;
 
-#if UNITY_2019_2_OR_NEWER
             target.maxBonesPerVertex = reference.maxBonesPerVertex;
-#endif
 
             target.meshCompression = reference.meshCompression;
 
-#if UNITY_2019_2_OR_NEWER
             target.meshOptimizationFlags = reference.meshOptimizationFlags;
             target.minBoneWeight = reference.minBoneWeight;
-#endif
             target.motionNodeName = reference.motionNodeName;
 
             target.normalCalculationMode = reference.normalCalculationMode;
             target.normalSmoothingAngle = reference.normalSmoothingAngle;
             target.normalSmoothingSource = reference.normalSmoothingSource;
             target.optimizeGameObjects = reference.optimizeGameObjects;
-#if UNITY_2019_1_OR_NEWER
             target.optimizeMeshPolygons = reference.optimizeMeshPolygons;
             target.optimizeMeshVertices = reference.optimizeMeshVertices;
-#else
-            target.optimizeMesh = reference.optimizeMesh;
-#endif
-
 
             target.preserveHierarchy = reference.preserveHierarchy;
             target.resampleCurves = reference.resampleCurves;
@@ -506,10 +477,8 @@ namespace UnityEngine.AssetGraph
             target.secondaryUVHardAngle = reference.secondaryUVHardAngle;
             target.secondaryUVPackMargin = reference.secondaryUVPackMargin;
 
-#if UNITY_2019_2_OR_NEWER
             target.skinWeights = reference.skinWeights;
             target.sortHierarchyByName = reference.sortHierarchyByName;
-#endif
 
             target.sourceAvatar = reference.sourceAvatar;
             target.swapUVChannels = reference.swapUVChannels;

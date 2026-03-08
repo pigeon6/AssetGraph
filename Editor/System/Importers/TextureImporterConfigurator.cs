@@ -191,6 +191,33 @@ namespace UnityEngine.AssetGraph
                 return false;
             if (target.wrapModeW != reference.wrapModeW)
                 return false;
+            if (target.flipGreenChannel != reference.flipGreenChannel)
+                return false;
+            if (target.ignoreMipmapLimit != reference.ignoreMipmapLimit)
+                return false;
+            if (target.ignorePngGamma != reference.ignorePngGamma)
+                return false;
+            if (target.mipmapLimitGroupName != reference.mipmapLimitGroupName)
+                return false;
+            if (target.vtOnly != reference.vtOnly)
+                return false;
+            if (target.swizzleR != reference.swizzleR)
+                return false;
+            if (target.swizzleG != reference.swizzleG)
+                return false;
+            if (target.swizzleB != reference.swizzleB)
+                return false;
+            if (target.swizzleA != reference.swizzleA)
+                return false;
+
+            if (target.secondarySpriteTextures.Length != reference.secondarySpriteTextures.Length)
+                return false;
+            for (int i = 0; i < target.secondarySpriteTextures.Length; i++) {
+                if (target.secondarySpriteTextures[i].name != reference.secondarySpriteTextures[i].name)
+                    return false;
+                if (target.secondarySpriteTextures[i].texture != reference.secondarySpriteTextures[i].texture)
+                    return false;
+            }
 
             var refDefault = reference.GetDefaultPlatformTextureSettings ();
             var impDefault = target.GetDefaultPlatformTextureSettings ();
@@ -272,7 +299,17 @@ namespace UnityEngine.AssetGraph
             target.wrapModeU = reference.wrapModeU;
             target.wrapModeV = reference.wrapModeV;
             target.wrapModeW = reference.wrapModeW;
-            
+            target.flipGreenChannel = reference.flipGreenChannel;
+            target.ignoreMipmapLimit = reference.ignoreMipmapLimit;
+            target.ignorePngGamma = reference.ignorePngGamma;
+            target.mipmapLimitGroupName = reference.mipmapLimitGroupName;
+            target.vtOnly = reference.vtOnly;
+            target.swizzleR = reference.swizzleR;
+            target.swizzleG = reference.swizzleG;
+            target.swizzleB = reference.swizzleB;
+            target.swizzleA = reference.swizzleA;
+            target.secondarySpriteTextures = reference.secondarySpriteTextures;
+
             var defaultPlatformSetting = reference.GetDefaultPlatformTextureSettings ();
             target.SetPlatformTextureSettings (defaultPlatformSetting);
 
@@ -304,6 +341,8 @@ namespace UnityEngine.AssetGraph
             if (c1.resizeAlgorithm != c2.resizeAlgorithm)
                 return false;
             if (c1.textureCompression != c2.textureCompression)
+                return false;
+            if (c1.ignorePlatformSupport != c2.ignorePlatformSupport)
                 return false;
 
             return true;

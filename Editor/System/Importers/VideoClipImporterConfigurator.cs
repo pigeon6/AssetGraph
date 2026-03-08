@@ -63,17 +63,8 @@ namespace UnityEngine.AssetGraph
                 return false;
             if (target.keepAlpha != reference.keepAlpha)
                 return false;
-            #if !UNITY_2019_3_OR_NEWER
-            if (target.linearColor != reference.linearColor)
+            if (target.sRGBClip != reference.sRGBClip)
                 return false;
-            if (target.quality != reference.quality)
-                return false;
-            if (target.useLegacyImporter != reference.useLegacyImporter)
-                return false;
-            #endif
-
-            if (target.pixelAspectRatioDenominator != reference.pixelAspectRatioDenominator) return false;
-            if (target.pixelAspectRatioNumerator != reference.pixelAspectRatioNumerator) return false;
 
             foreach (var g in NodeGUIUtility.SupportedBuildTargetGroups) {
                 var platformName = BuildTargetUtility.TargetToAssetBundlePlatformName (g, 
@@ -114,12 +105,7 @@ namespace UnityEngine.AssetGraph
             target.flipVertical = reference.flipVertical;
             target.importAudio = reference.importAudio;
             target.keepAlpha = reference.keepAlpha;
-            
-            #if !UNITY_2019_3_OR_NEWER
-            target.linearColor = reference.linearColor;
-            target.quality = reference.quality;
-            target.useLegacyImporter = reference.useLegacyImporter;
-            #endif
+            target.sRGBClip = reference.sRGBClip;
 
             foreach (var g in NodeGUIUtility.SupportedBuildTargetGroups) {
                 var platformName = BuildTargetUtility.TargetToAssetBundlePlatformName (g, 
@@ -138,18 +124,9 @@ namespace UnityEngine.AssetGraph
                 }
             }
 
-            /* read only */
-            /* 
-            importer.frameCount             
-            importer.frameRate              
-            importer.isPlayingPreview       
-            importer.outputFileSize         
-            importer.sourceAudioTrackCount  
-            importer.sourceFileSize         
-            importer.sourceHasAlpha         
-            importer.pixelAspectRatioDenominator
-            importer.pixelAspectRatioNumerator
-            */
+            /* read only: frameCount, frameRate, isPlayingPreview, outputFileSize,
+               sourceAudioTrackCount, sourceFileSize, sourceHasAlpha,
+               pixelAspectRatioDenominator, pixelAspectRatioNumerator, transcodeSkipped */
         }
 
         private static bool CompareVideoImporterTargetSettings (VideoImporterTargetSettings t, VideoImporterTargetSettings r)
