@@ -7,9 +7,9 @@ namespace UnityEngine.AssetGraph {
     internal class GraphCollectionManageTab 
     {
         [SerializeField]
-        TreeViewState m_GraphCollectionTreeState;
+        TreeViewState<int> m_GraphCollectionTreeState;
         [SerializeField]
-        TreeViewState m_GraphCollectionDetailTreeState;
+        TreeViewState<int> m_GraphCollectionDetailTreeState;
 
         Rect m_Position;
 
@@ -48,10 +48,10 @@ namespace UnityEngine.AssetGraph {
                 k_SplitterWidth,
                 m_Position.height);
             
-            m_GraphCollectionTreeState = new TreeViewState ();
+            m_GraphCollectionTreeState = new TreeViewState<int> ();
             m_collectionTree = new GraphCollectionTree(m_GraphCollectionTreeState, this);
 
-            m_GraphCollectionDetailTreeState = new TreeViewState ();
+            m_GraphCollectionDetailTreeState = new TreeViewState<int> ();
             m_detailTree = new GraphCollectionDetailTree(m_GraphCollectionDetailTreeState, this);
 
             m_collectionTree.Reload ();

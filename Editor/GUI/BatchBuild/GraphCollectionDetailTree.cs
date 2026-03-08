@@ -8,7 +8,7 @@ using Model=UnityEngine.AssetGraph.DataModel.Version2;
 
 namespace UnityEngine.AssetGraph {
 
-    internal class GraphCollectionDetailTreeItem : TreeViewItem
+    internal class GraphCollectionDetailTreeItem : TreeViewItem<int>
     {
         private string m_graphGuid;
         private string m_graphName;
@@ -51,7 +51,7 @@ namespace UnityEngine.AssetGraph {
         }
     }
 
-    internal class GraphCollectionDetailTree : TreeView
+    internal class GraphCollectionDetailTree : TreeView<int>
     {
         private BatchBuildConfig.GraphCollection m_graphCollection;
         private GraphCollectionManageTab m_controller;
@@ -59,7 +59,7 @@ namespace UnityEngine.AssetGraph {
         private int m_itemCount;
         private bool m_ctxMenuClickOnItem;
 
-        public GraphCollectionDetailTree(TreeViewState state, GraphCollectionManageTab ctrl ) : base(state)
+        public GraphCollectionDetailTree(TreeViewState<int> state, GraphCollectionManageTab ctrl ) : base(state)
         {
             m_controller = ctrl;
             showBorder = true;
@@ -76,7 +76,7 @@ namespace UnityEngine.AssetGraph {
             }
         }
 
-        protected override TreeViewItem BuildRoot()
+        protected override TreeViewItem<int> BuildRoot()
         {
             var root = new GraphCollectionDetailTreeItem ();
 
@@ -89,7 +89,7 @@ namespace UnityEngine.AssetGraph {
             return root;
         }
 
-        protected override IList<TreeViewItem> BuildRows(TreeViewItem root)
+        protected override IList<TreeViewItem<int>> BuildRows(TreeViewItem<int> root)
         {
             var rows = base.BuildRows(root);
             return rows;

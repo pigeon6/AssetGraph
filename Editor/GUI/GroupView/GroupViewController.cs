@@ -14,8 +14,8 @@ namespace UnityEngine.AssetGraph {
 
     [Serializable]
     public class GroupViewContext {
-        public TreeViewState groupListTreeState;
-        public TreeViewState assetListTreeState;
+        public TreeViewState<int> groupListTreeState;
+        public TreeViewState<int> assetListTreeState;
         public MultiColumnHeaderState assetListHeaderState;
         public MultiColumnHeaderState groupListHeaderState;
         public Rect groupListTreeRect;
@@ -23,8 +23,8 @@ namespace UnityEngine.AssetGraph {
         public string filterCondition;
 
         public GroupViewContext() {
-            groupListTreeState = new TreeViewState();
-            assetListTreeState = new TreeViewState();
+            groupListTreeState = new TreeViewState<int>();
+            assetListTreeState = new TreeViewState<int>();
             groupListHeaderState   = GroupListTree.CreateDefaultMultiColumnHeaderState();
             assetListHeaderState   = GroupAssetListTree.CreateDefaultMultiColumnHeaderState();
 

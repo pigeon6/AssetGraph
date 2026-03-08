@@ -8,7 +8,7 @@ using Model=UnityEngine.AssetGraph.DataModel.Version2;
 
 namespace UnityEngine.AssetGraph {
 
-    internal class ExecuteResultTreeItem : TreeViewItem
+    internal class ExecuteResultTreeItem : TreeViewItem<int>
     {
         private ExecuteGraphResult m_result;
 
@@ -29,7 +29,7 @@ namespace UnityEngine.AssetGraph {
         }
     }
 
-    internal class NodeExceptionItem : TreeViewItem
+    internal class NodeExceptionItem : TreeViewItem<int>
     {
         private ExecuteGraphResult m_result;
         private NodeException m_exception;
@@ -56,7 +56,7 @@ namespace UnityEngine.AssetGraph {
         }
     }
 
-    internal class ExecuteResultTree : TreeView
+    internal class ExecuteResultTree : TreeView<int>
     { 
         private GraphCollectionExecuteTab m_controller;
         private long m_lastTimestamp;
@@ -124,18 +124,18 @@ namespace UnityEngine.AssetGraph {
             return retVal;
         }
 
-        public ExecuteResultTree(TreeViewState state, GraphCollectionExecuteTab ctrl) : base(state, new MultiColumnHeader(CreateMCHeader()))
+        public ExecuteResultTree(TreeViewState<int> state, GraphCollectionExecuteTab ctrl) : base(state, new MultiColumnHeader(CreateMCHeader()))
         {
             m_controller = ctrl;
             showBorder = true;
             showAlternatingRowBackgrounds = true;
         }
 
-        protected override float GetCustomRowHeight(int row, TreeViewItem item) {
+        protected override float GetCustomRowHeight(int row, TreeViewItem<int> item) {
             return 32f;
         }
 
-        protected override bool CanMultiSelect(TreeViewItem item)
+        protected override bool CanMultiSelect(TreeViewItem<int> item)
         {
             return false;
         }
@@ -147,7 +147,7 @@ namespace UnityEngine.AssetGraph {
             }
         }
 
-        private void CellGUI(Rect cellRect, TreeViewItem item, int column, ref RowGUIArgs args)
+        private void CellGUI(Rect cellRect, TreeViewItem<int> item, int column, ref RowGUIArgs args)
         {
             ExecuteResultTreeItem resultItem    = item as ExecuteResultTreeItem;
             NodeExceptionItem exceptionItem     = item as NodeExceptionItem;
@@ -196,7 +196,7 @@ namespace UnityEngine.AssetGraph {
             }
         }
 
-        protected override TreeViewItem BuildRoot()
+        protected override TreeViewItem<int> BuildRoot()
         {
             m_lastTimestamp = m_controller.LastBuildTimestamp;
 
@@ -216,7 +216,7 @@ namespace UnityEngine.AssetGraph {
             return root;
         }
 
-        protected override IList<TreeViewItem> BuildRows(TreeViewItem root)
+        protected override IList<TreeViewItem<int>> BuildRows(TreeViewItem<int> root)
         {
             var rows = base.BuildRows(root);
             return rows;

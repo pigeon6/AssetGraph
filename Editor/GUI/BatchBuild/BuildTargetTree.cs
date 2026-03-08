@@ -7,7 +7,7 @@ using Model=UnityEngine.AssetGraph.DataModel.Version2;
 
 namespace UnityEngine.AssetGraph {
 
-    internal class BuildTargetTreeItem : TreeViewItem
+    internal class BuildTargetTreeItem : TreeViewItem<int>
     {
         private BuildTargetGroup    m_group;
         private BuildTarget         m_target;
@@ -39,12 +39,12 @@ namespace UnityEngine.AssetGraph {
         }
     }
 
-    internal class BuildTargetTree : TreeView
+    internal class BuildTargetTree : TreeView<int>
     { 
         private bool m_ctxMenuClickOnItem;
         List<UnityEngine.Object> m_EmptyObjectList = new List<UnityEngine.Object>();
 
-        public BuildTargetTree(TreeViewState state) : base(state)
+        public BuildTargetTree(TreeViewState<int> state) : base(state)
         {
             showBorder = true;
         }
@@ -54,7 +54,7 @@ namespace UnityEngine.AssetGraph {
             base.RowGUI(args);
         }
 
-        protected override TreeViewItem BuildRoot()
+        protected override TreeViewItem<int> BuildRoot()
         {
             var root = new BuildTargetTreeItem ();
 
@@ -65,7 +65,7 @@ namespace UnityEngine.AssetGraph {
             return root;
         }
 
-        protected override IList<TreeViewItem> BuildRows(TreeViewItem root)
+        protected override IList<TreeViewItem<int>> BuildRows(TreeViewItem<int> root)
         {
             var rows = base.BuildRows(root);
             return rows;

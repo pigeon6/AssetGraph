@@ -10,7 +10,7 @@ using Model=UnityEngine.AssetGraph.DataModel.Version2;
 
 namespace UnityEngine.AssetGraph {
 
-    public class AssetReferenceTreeItem : TreeViewItem
+    public class AssetReferenceTreeItem : TreeViewItem<int>
     {
         private AssetReference m_asset;
         public AssetReference asset
@@ -33,7 +33,7 @@ namespace UnityEngine.AssetGraph {
     /// <summary>
     /// Display list of assets in selected group in treeview
     /// </summary>
-    internal class GroupAssetListTree : TreeView
+    internal class GroupAssetListTree : TreeView<int>
     {
         private GroupViewController m_controller;
         private List<AssetReference> m_assets = new List<AssetReference>();
@@ -88,7 +88,7 @@ namespace UnityEngine.AssetGraph {
             SortOption.Size
         };
 
-        public GroupAssetListTree(GroupViewController parent, TreeViewState state, MultiColumnHeaderState mchs ) : base(state, new MultiColumnHeader(mchs))
+        public GroupAssetListTree(GroupViewController parent, TreeViewState<int> state, MultiColumnHeaderState mchs ) : base(state, new MultiColumnHeader(mchs))
         {
             m_controller = parent;
             showBorder = true;
@@ -115,14 +115,14 @@ namespace UnityEngine.AssetGraph {
             }
         }
 
-        protected override IList<TreeViewItem> BuildRows(TreeViewItem root)
+        protected override IList<TreeViewItem<int>> BuildRows(TreeViewItem<int> root)
         {
             var rows = base.BuildRows(root);
             SortIfNeeded(root, rows);
             return rows;
         }
 
-        protected override TreeViewItem BuildRoot()
+        protected override TreeViewItem<int> BuildRoot()
         {
             var root = new AssetReferenceTreeItem ();
 
@@ -215,7 +215,7 @@ namespace UnityEngine.AssetGraph {
             }
         }
 
-        protected override bool CanBeParent(TreeViewItem item)
+        protected override bool CanBeParent(TreeViewItem<int> item)
         {
             return false;
         }
@@ -225,7 +225,7 @@ namespace UnityEngine.AssetGraph {
             SortIfNeeded(rootItem, GetRows());
         }
 
-        void SortIfNeeded(TreeViewItem root, IList<TreeViewItem> rows)
+        void SortIfNeeded(TreeViewItem<int> root, IList<TreeViewItem<int>> rows)
         {
             if (rows.Count <= 1)
                 return;
@@ -257,7 +257,7 @@ namespace UnityEngine.AssetGraph {
             }
             var orderedItems = InitialOrder(assetList, sortedColumns);
 
-            rootItem.children = orderedItems.Cast<TreeViewItem>().ToList();
+            rootItem.children = orderedItems.Cast<TreeViewItem<int>>().ToList();
         }
 
         IOrderedEnumerable<AssetReferenceTreeItem> InitialOrder(IEnumerable<AssetReferenceTreeItem> myTypes, int[] columnList)

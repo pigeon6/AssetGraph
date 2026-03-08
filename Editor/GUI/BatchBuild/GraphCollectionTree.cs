@@ -8,7 +8,7 @@ using Model=UnityEngine.AssetGraph.DataModel.Version2;
 
 namespace UnityEngine.AssetGraph {
 
-    internal class GraphCollectionTreeItem : TreeViewItem
+    internal class GraphCollectionTreeItem : TreeViewItem<int>
     {
         private BatchBuildConfig.GraphCollection m_collection;
 
@@ -44,24 +44,24 @@ namespace UnityEngine.AssetGraph {
         }
     }
 
-    internal class GraphCollectionTree : TreeView
+    internal class GraphCollectionTree : TreeView<int>
     { 
         GraphCollectionManageTab m_controller;
         List<UnityEngine.Object> m_EmptyObjectList = new List<UnityEngine.Object>();
         bool m_ctxMenuClickOnItem;
 
-        public GraphCollectionTree(TreeViewState state, GraphCollectionManageTab ctrl) : base(state)
+        public GraphCollectionTree(TreeViewState<int> state, GraphCollectionManageTab ctrl) : base(state)
         {
             m_controller = ctrl;
             showBorder = true;
         }
 
-        protected override bool CanRename(TreeViewItem item)
+        protected override bool CanRename(TreeViewItem<int> item)
         {
             return item.displayName.Length > 0;
         }
 
-        protected override bool CanMultiSelect(TreeViewItem item)
+        protected override bool CanMultiSelect(TreeViewItem<int> item)
         {
             return false;
         }
@@ -87,7 +87,7 @@ namespace UnityEngine.AssetGraph {
             }
         }
 
-        protected override TreeViewItem BuildRoot()
+        protected override TreeViewItem<int> BuildRoot()
         {
             var root = new GraphCollectionTreeItem ();
 
@@ -99,7 +99,7 @@ namespace UnityEngine.AssetGraph {
             return root;
         }
 
-        protected override IList<TreeViewItem> BuildRows(TreeViewItem root)
+        protected override IList<TreeViewItem<int>> BuildRows(TreeViewItem<int> root)
         {
             var rows = base.BuildRows(root);
             return rows;

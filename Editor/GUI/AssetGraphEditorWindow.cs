@@ -653,7 +653,7 @@ namespace UnityEngine.AssetGraph
         [UnityEditor.Callbacks.OnOpenAsset ()]
         public static bool OnOpenAsset (int instanceID, int line)
         {
-            var graph = EditorUtility.InstanceIDToObject (instanceID) as Model.ConfigGraph;
+            var graph = EditorUtility.EntityIdToObject (instanceID) as Model.ConfigGraph;
             if (graph != null) {
                 var window = GetWindow<AssetGraphEditorWindow> ();
                 window.OpenGraph (graph);

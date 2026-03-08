@@ -5,21 +5,19 @@ using System.Collections.Generic;
 
 using Model = UnityEngine.AssetGraph.DataModel.Version2;
 
+#pragma warning disable CS0618 // spritesheet is deprecated but ISpriteEditorDataProvider migration requires major refactor
+
 namespace UnityEngine.AssetGraph
 {
     [Serializable] 
     [CustomAssetImporterConfigurator(typeof(TextureImporter), "Texture", "setting.png")]
     public class TextureImportSettingsConfigurator : IAssetImporterConfigurator
     {
-        [SerializeField] private bool m_overwritePackingTag;
-        [SerializeField] private bool m_overwriteSpriteSheet;
-        [SerializeField] private SerializableMultiTargetString m_customPackingTagTemplate;
+            [SerializeField] private bool m_overwriteSpriteSheet;
 
         public void Initialize (ConfigurationOption option)
         {
-            m_overwritePackingTag  = option.overwritePackingTag;
             m_overwriteSpriteSheet = option.overwriteSpriteSheet;
-            m_customPackingTagTemplate = option.customPackingTagTemplate;
         }
 
         public bool IsModified (AssetImporter referenceImporter, AssetImporter importer, BuildTarget target, string group)
@@ -29,7 +27,7 @@ namespace UnityEngine.AssetGraph
             if (t == null || r == null) {
                 throw new AssetGraphException ($"Invalid AssetImporter assigned for {importer.assetPath}");
             }
-            return !IsEqual (t, r, GetTagName(target, group));
+            return !IsEqual (t, r);
         }
 
         public void Configure (AssetImporter referenceImporter, AssetImporter importer, BuildTarget target, string group)
@@ -39,7 +37,7 @@ namespace UnityEngine.AssetGraph
             if (t == null || r == null) {
                 throw new AssetGraphException ($"Invalid AssetImporter assigned for {importer.assetPath}");
             }
-            OverwriteImportSettings (t, r, GetTagName(target, group));
+            OverwriteImportSettings (t, r);
         }
 
         public void OnInspectorGUI (AssetImporter referenceImporter, BuildTargetGroup target, Action onValueChanged)
@@ -54,59 +52,16 @@ namespace UnityEngine.AssetGraph
                     GUILayout.Label ("Sprite Settings");
                     GUILayout.Space (4f);
                     var bSpriteSheet = EditorGUILayout.ToggleLeft ("Configure Sprite Mode", m_overwriteSpriteSheet);
-                    var bPackingTag  = EditorGUILayout.ToggleLeft ("Configure Sprite Packing Tag", m_overwritePackingTag);
 
-                    if (bSpriteSheet != m_overwriteSpriteSheet ||
-                       bPackingTag != m_overwritePackingTag) {
-
+                    if (bSpriteSheet != m_overwriteSpriteSheet) {
                         m_overwriteSpriteSheet = bSpriteSheet;
-                        m_overwritePackingTag = bPackingTag;
                         onValueChanged ();
                     }
-
-                    if (m_overwritePackingTag) {
-                        if (m_customPackingTagTemplate == null) {
-                            m_customPackingTagTemplate = new SerializableMultiTargetString ();
-                        }
-
-                        var val = m_customPackingTagTemplate.DefaultValue;
-
-                        var newValue = EditorGUILayout.TextField ("Packing Tag", val);
-                        if (newValue != val) {
-                            m_customPackingTagTemplate.DefaultValue = newValue;
-                            onValueChanged ();
-                        }
-                    }
-                    EditorGUILayout.HelpBox (
-                        "You can configure packing tag name with \"*\" to include group name in your sprite tag.", 
-                        MessageType.Info);
                 }
             }
         }
 
-        private string GetTagName(BuildTarget target, string groupName) {
-            return m_customPackingTagTemplate[target].Replace("*", groupName);
-        }
-
-        private void ApplySpriteTag(BuildTarget target, IEnumerable<PerformGraph.AssetGroups> incoming) {
-
-            foreach(var ag in incoming) {
-                foreach(var groupKey in ag.assetGroups.Keys) {
-                    var assets = ag.assetGroups[groupKey];
-                    foreach(var asset in assets) {
-
-                        if(asset.importerType == typeof(UnityEditor.TextureImporter) ) {
-                            var importer = AssetImporter.GetAtPath(asset.importFrom) as TextureImporter;
-
-                            importer.spritePackingTag = GetTagName(target, groupKey);
-                            importer.SaveAndReimport();
-                            asset.TouchImportAsset();
-                        }
-                    }
-                }
-            }
-        }
-                private bool IsEqual (TextureImporter target, TextureImporter reference, string tagName)
+        private bool IsEqual (TextureImporter target, TextureImporter reference)
         {
             // UnityEditor.TextureImporter.textureFormat' is obsolete: 
             // `textureFormat is not longer accessible at the TextureImporter level
@@ -137,16 +92,6 @@ namespace UnityEngine.AssetGraph
             }
 
             if (target.textureType == TextureImporterType.Sprite) {
-                if (m_overwritePackingTag) {
-                    if (!string.IsNullOrEmpty (tagName)) {
-                        if (target.spritePackingTag != tagName)
-                            return false;
-                    } else {
-                        if (target.spritePackingTag != reference.spritePackingTag)
-                            return false;
-                    }
-                }
-
                 if (m_overwriteSpriteSheet) {
                     if (target.spriteBorder != reference.spriteBorder)
                         return false;
@@ -265,7 +210,7 @@ namespace UnityEngine.AssetGraph
             return true;
         }
 
-        private void OverwriteImportSettings (TextureImporter target, TextureImporter reference, string tagName)
+        private void OverwriteImportSettings (TextureImporter target, TextureImporter reference)
         {
             target.textureType = reference.textureType;
 
@@ -328,14 +273,6 @@ namespace UnityEngine.AssetGraph
             target.wrapModeV = reference.wrapModeV;
             target.wrapModeW = reference.wrapModeW;
             
-            if (m_overwritePackingTag) {
-                if (!string.IsNullOrEmpty (tagName)) {
-                    target.spritePackingTag = tagName;
-                } else {
-                    target.spritePackingTag = reference.spritePackingTag;
-                }
-            }
-
             var defaultPlatformSetting = reference.GetDefaultPlatformTextureSettings ();
             target.SetPlatformTextureSettings (defaultPlatformSetting);
 

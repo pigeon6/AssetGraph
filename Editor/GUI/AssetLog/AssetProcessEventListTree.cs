@@ -8,7 +8,7 @@ using Model=UnityEngine.AssetGraph.DataModel.Version2;
 
 namespace UnityEngine.AssetGraph {
 
-    public class AssetProcessEventListTreeItem : TreeViewItem
+    public class AssetProcessEventListTreeItem : TreeViewItem<int>
     {
         private AssetProcessEvent m_event;
         public AssetProcessEvent Event
@@ -22,7 +22,7 @@ namespace UnityEngine.AssetGraph {
         }
     }
 
-    internal class AssetProcessEventListTree : TreeView
+    internal class AssetProcessEventListTree : TreeView<int>
     {
         private AssetProcessEventLogViewController m_controller;
         private Texture2D m_errorIcon;
@@ -71,7 +71,7 @@ namespace UnityEngine.AssetGraph {
             return retVal;
         }
 
-        public AssetProcessEventListTree(AssetProcessEventLogViewController parent, TreeViewState state, MultiColumnHeaderState mchs ) : base(state, new MultiColumnHeader(mchs))
+        public AssetProcessEventListTree(AssetProcessEventLogViewController parent, TreeViewState<int> state, MultiColumnHeaderState mchs ) : base(state, new MultiColumnHeader(mchs))
         {
             m_controller = parent;
             showBorder = true;
@@ -82,7 +82,7 @@ namespace UnityEngine.AssetGraph {
             m_infoIcon = EditorGUIUtility.Load ("icons/console.infoicon.png") as Texture2D;
         }
 
-        protected override float GetCustomRowHeight(int row, TreeViewItem item) {
+        protected override float GetCustomRowHeight(int row, TreeViewItem<int> item) {
             return 32f;
         }
 
@@ -99,13 +99,13 @@ namespace UnityEngine.AssetGraph {
             Reload();
         }
 
-        protected override IList<TreeViewItem> BuildRows(TreeViewItem root)
+        protected override IList<TreeViewItem<int>> BuildRows(TreeViewItem<int> root)
         {
             var rows = base.BuildRows(root);
             return rows;
         }
 
-        protected override TreeViewItem BuildRoot()
+        protected override TreeViewItem<int> BuildRoot()
         {
             var root = new AssetProcessEventListTreeItem ();
 
@@ -206,7 +206,7 @@ namespace UnityEngine.AssetGraph {
             }
         }
 
-        protected override bool CanBeParent(TreeViewItem item)
+        protected override bool CanBeParent(TreeViewItem<int> item)
         {
             return false;
         }

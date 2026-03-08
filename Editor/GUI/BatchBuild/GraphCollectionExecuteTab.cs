@@ -15,10 +15,10 @@ namespace UnityEngine.AssetGraph {
         private const float k_SplitterHeight = 4f;
 
         [SerializeField]
-        private TreeViewState m_buildTargetTreeState;
+        private TreeViewState<int> m_buildTargetTreeState;
 
         [SerializeField]
-        private TreeViewState m_executeResultTreeState;
+        private TreeViewState<int> m_executeResultTreeState;
 
         [SerializeField]
         private float m_verticalSplitterPercent;
@@ -80,10 +80,10 @@ namespace UnityEngine.AssetGraph {
 
             m_result = new List<ExecuteGraphResult> ();
 
-            m_buildTargetTreeState = new TreeViewState ();
+            m_buildTargetTreeState = new TreeViewState<int> ();
             m_buildTargetTree = new BuildTargetTree(m_buildTargetTreeState);
 
-            m_executeResultTreeState = new TreeViewState ();
+            m_executeResultTreeState = new TreeViewState<int> ();
             m_executeResultTree = new ExecuteResultTree(m_executeResultTreeState, this);
 
             m_buildTargetTree.Reload ();

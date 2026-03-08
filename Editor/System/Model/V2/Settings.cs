@@ -164,7 +164,6 @@ namespace UnityEngine.AssetGraph.DataModel.Version2 {
         public static List<ToggleOption<BuildAssetBundleOptions>> BundleOptionSettings = new List<ToggleOption<BuildAssetBundleOptions>> {
             new ToggleOption<BuildAssetBundleOptions>("Uncompressed AssetBundle", BuildAssetBundleOptions.UncompressedAssetBundle),
             new ToggleOption<BuildAssetBundleOptions>("Disable Write TypeTree", BuildAssetBundleOptions.DisableWriteTypeTree),
-            new ToggleOption<BuildAssetBundleOptions>("Deterministic AssetBundle", BuildAssetBundleOptions.DeterministicAssetBundle),
             new ToggleOption<BuildAssetBundleOptions>("Force Rebuild AssetBundle", BuildAssetBundleOptions.ForceRebuildAssetBundle),
             new ToggleOption<BuildAssetBundleOptions>("Ignore TypeTree Changes", BuildAssetBundleOptions.IgnoreTypeTreeChanges),
             new ToggleOption<BuildAssetBundleOptions>("Append Hash To AssetBundle Name", BuildAssetBundleOptions.AppendHashToAssetBundleName),
@@ -183,12 +182,11 @@ namespace UnityEngine.AssetGraph.DataModel.Version2 {
             new ToggleOption<BuildOptions>("Connect To Host", BuildOptions.ConnectToHost),
             new ToggleOption<BuildOptions>("Connect With Profiler", BuildOptions.ConnectWithProfiler),
             new ToggleOption<BuildOptions>("Development Build", BuildOptions.Development),
-            new ToggleOption<BuildOptions>("Enable Headless Mode", BuildOptions.EnableHeadlessMode),
             new ToggleOption<BuildOptions>("Force Enable Assertions", BuildOptions.ForceEnableAssertions),
             new ToggleOption<BuildOptions>("Install In Build Folder", BuildOptions.InstallInBuildFolder),
             new ToggleOption<BuildOptions>("Show Built Player", BuildOptions.ShowBuiltPlayer),
             new ToggleOption<BuildOptions>("Strict Mode", BuildOptions.StrictMode),
-            new ToggleOption<BuildOptions>("Symlink Libraries", BuildOptions.SymlinkLibraries),
+            new ToggleOption<BuildOptions>("Symlink Libraries", BuildOptions.SymlinkSources),
             new ToggleOption<BuildOptions>("Uncompressed AssetBundle", BuildOptions.UncompressedAssetBundle)
 		};
         

@@ -8,7 +8,7 @@ namespace UnityEngine.AssetGraph {
 
 	public class AssetProcessEventLogViewController {
 
-        private TreeViewState m_assetLogListTreeState;
+        private TreeViewState<int> m_assetLogListTreeState;
         private MultiColumnHeaderState m_assetLogListHeaderState;
         private Rect m_assetLogListTreeRect;
         private Rect m_detailRect;
@@ -26,7 +26,7 @@ namespace UnityEngine.AssetGraph {
 
         public AssetProcessEventLogViewController() {
 
-            m_assetLogListTreeState = new TreeViewState();
+            m_assetLogListTreeState = new TreeViewState<int>();
             m_assetLogListHeaderState   = AssetProcessEventListTree.CreateDefaultMultiColumnHeaderState();
 
             m_assetLogListTreeRect = new Rect(0f,0f,300f, 300f);
